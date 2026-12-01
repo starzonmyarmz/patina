@@ -109,7 +109,7 @@ What was learned the hard way. Add to this list whenever something breaks in a w
 - Factory presets are compiled into the binary and read-only. Saving an edit creates a user preset in `~/Library/Audio/Presets/Patina/User/<name>.json`. A dot marks unsaved changes; "compare" toggles between the edit and the saved preset.
 - Favorites, ratings and settings live in `~/Library/Application Support/Patina/state.json`.
 - The DAW project stores the full current state (params, macros, preset name, dirty flag), so a project reopens exactly as left even if the preset file changed.
-- The bank is a hand-tuned core plus generated variations from archetypes in `presetgen/src/archetypes.rs`. The generator rejects silent, broken or DC-offset presets, levels loudness and checks that all macros at full stay clean. Those checks catch broken presets, not boring ones: audition mode (Shift A, see the README) is how the bank gets good.
+- The bank is a hand-tuned core plus generated variations from archetypes in `presetgen/src/archetypes.rs`. The generator rejects silent, broken or DC-offset presets, levels loudness and checks that all macros at full stay clean. Those checks catch broken presets, not boring ones: audition mode (Shift A, see CONTRIBUTING.md) is how the bank gets good.
 - Verdicts are keyed by preset name, so changing the generator can orphan them; it warns about any that no longer match. Commit `presets/ratings.json` after merging.
 
 ### MiniLab MK2
