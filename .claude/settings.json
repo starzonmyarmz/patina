@@ -1,0 +1,10 @@
+{
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true
+  },
+  "skillOverrides": {
+    "pk-changelog": "on",
+    "pk-doctor": "on",
+    "pk-release": "on"
+  }
+}
