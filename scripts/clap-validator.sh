@@ -18,7 +18,7 @@ case "$(uname -s)" in
     ;;
   MINGW* | MSYS* | CYGWIN*)
     gh release download "$version" -R free-audio/clap-validator -p '*-windows.zip' -D "$dir"
-    unzip -q "$dir"/*.zip -d "$dir"
+    (cd "$dir" && 7z x -y ./*.zip >/dev/null)
     bin="$dir/clap-validator.exe"
     ;;
   *)
