@@ -3,7 +3,16 @@ name: Check
 on:
   push:
     branches: [main]
+    paths-ignore: &docs
+      - "**.md"
+      - INSTALL.txt
+      - LICENSE
+      - .copier-answers.yml
+      - .claude/**
+      - docs/**
+      - packaging/**
   pull_request:
+    paths-ignore: *docs
 
 concurrency:
   group: check-${{ github.ref }}
@@ -14,26 +23,28 @@ env:
   PLUGIN: Patina
 
 jobs:
-  lint:
+  test:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
 
   macos:
+    if: github.event_name == 'push'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
-      - run: cargo test --workspace
       - run: cargo xtask bundle "$CRATE" --release
       - run: scripts/clap-validator.sh "target/bundled/$PLUGIN.clap"
         env:
           GH_TOKEN: ${{ github.token }}
 
   windows:
+    if: github.event_name == 'push'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7

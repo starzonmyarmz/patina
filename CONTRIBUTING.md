@@ -79,9 +79,11 @@ plugin doesn't clear one already merged into the repo: edit
 
 ## CI and releases
 
-- `check.yml` runs on pushes to main and on PRs: rustfmt and clippy, the
-  workspace tests and clap-validator on macOS, and clap-validator on the
-  Windows build. `changelog.yml` checks that a PR with `feat`, `fix` or
+- `check.yml` runs `cargo fmt --check`, clippy and the tests on PRs and
+  pushes to main, and skips changes that only touch docs or packaging.
+  Pushes to main also build the macOS and Windows bundles and run
+  clap-validator on each.
+  `changelog.yml` checks that a PR with `feat`, `fix` or
   `perf` commits adds lines to `CHANGELOG.md`.
 - `scripts/release` releases: it works out the version from the commits
   since the last release (breaking → major; `feat` → minor; `fix`, `perf`,
