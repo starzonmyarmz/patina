@@ -37,6 +37,13 @@ holds VST3 and CLAP for macOS (Apple Silicon and Intel) and Windows, and
 [INSTALL.txt](INSTALL.txt), which says where to copy them and what to do when
 macOS or Windows flags them as unsafe.
 
+The Mac app (see [The app](#the-app)) is a separate download,
+`patina-app-<version>.zip` on the same release, or with Homebrew:
+
+```sh
+brew install --cask starzonmyarmz/tap/patina-app
+```
+
 ## Build and install on macOS
 
 ```sh

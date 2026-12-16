@@ -41,7 +41,7 @@ Work on the editor in a browser against the mock: `cargo run -p patina --example
 - `plugin/examples/ui_mock.rs`: writes `ui/dev/mock.json` for the browser mock.
 - `ui/index.html`: the whole editor, compiled into the plugin. In a browser it talks to a mock bridge that reads `ui/dev/mock.json`.
 - `presetgen/`: the factory bank generator and quality gate. `presets/factory.json` is its output, compiled into the plugin; `presets/ratings.json` holds merged audition verdicts.
-- `app/`: the Mac app: device choice, then nice-plug's standalone wrapper. `scripts/install-extra.sh` bundles and installs it.
+- `app/`: the Mac app: device choice, then nice-plug's standalone wrapper. `scripts/build-app.sh` bundles it (`--universal` for releases), and `scripts/install-extra.sh` installs it. `packaging/patina-app.rb` is its cask template.
 - `docs/minilab-setup.md`, `docs/Patina.minilabmk2`: the MiniLab setup and its MIDI Control Center template.
 - `xtask/`, `bundler.toml`: nice-plug's bundler.
 - `scripts/`: install, clap-validator and release.

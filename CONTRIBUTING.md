@@ -90,8 +90,10 @@ plugin doesn't clear one already merged into the repo: edit
   saved projects or presets, such as renaming or removing a parameter ID or
   changing a parameter's range.
 - `release.yml` runs on that tag. It checks the tag matches `Cargo.toml`,
-  builds a universal macOS bundle and a Windows bundle, validates both, and
-  publishes `patina-X.Y.Z.zip` with `INSTALL.txt` and `SHA256SUMS`, with the
+  builds a universal macOS bundle and a Windows bundle, validates both,
+  builds the universal Mac app in its own job, and publishes
+  `patina-X.Y.Z.zip` with `INSTALL.txt`, `patina-app-X.Y.Z.zip` and
+  `SHA256SUMS`, with the
   changelog section as the notes. A version with a suffix, like
   `1.2.0-beta.1`, is published as a prerelease. The Mac app isn't released;
   `scripts/install.sh` builds it locally.
