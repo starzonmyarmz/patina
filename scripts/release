@@ -48,6 +48,27 @@ fi
 last_tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)
 range=HEAD
 [[ -n $last_tag ]] && range=$last_tag..HEAD
+
+misplaced=
+if [[ -n $last_tag ]] && git cat-file -e "$last_tag:CHANGELOG.md" 2>/dev/null; then
+  # Counting entries, not comparing text, so rewording an old one doesn't block a release.
+  misplaced=$(awk '
+    FNR == 1 { file++; section = "" }
+    /^## \[/ { section = $2; if (file == 1) released[section] = 1; next }
+    !/^- / || section == "[Unreleased]" || !(section in released) { next }
+    file == 1 { before[section]++; seen[section, $0] = 1; next }
+    { after[section]++ }
+    !((section, $0) in seen) { where[++n] = section; text[n] = $0 }
+    END {
+      for (i = 1; i <= n; i++)
+        if (after[where[i]] > before[where[i]]) print "  " where[i] " " text[i]
+    }
+  ' <(git show "$last_tag:CHANGELOG.md") CHANGELOG.md)
+fi
+[[ -z $misplaced ]] || preflight "CHANGELOG.md has entries under versions that were already out at $last_tag; move them to [Unreleased]:
+$misplaced
+"
+
 subjects=$(git log --format=%s "$range")
 bodies=$(git log --format=%B "$range")
 
