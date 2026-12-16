@@ -35,6 +35,7 @@ Work on the editor in a browser against the mock: `cargo run -p patina --example
 - `plugin/src/audition.rs`, `ratings.rs`: audition mode's test phrases (a short loop per category) and its verdicts, which the plugin writes and the generator reads.
 - `plugin/src/minilab.rs`: MiniLab CC numbers and relative encoder decoding. `controls.rs`: hardware state shared by the audio thread, the GUI-thread task and the editor.
 - `plugin/src/editor.rs`, `bridge.rs`: the webview window (its size is `SIZE` in `editor.rs`), keyboard forwarding, and the message protocol (values, presets, session, compare).
+- `packaging/patina.rb`: the cask template `starzonmyarmz/homebrew-tap` renders from each release.
 - `plugin/src/app.rs`, `chrome.rs`: hooks only the standalone app sets (device lists, relaunch, saving the sound) and its title-bar-less window. Neither runs inside a DAW.
 - `plugin/tests/engine.rs`: offline render tests and the CPU benchmark (`#[ignore]`d).
 - `plugin/examples/ui_mock.rs`: writes `ui/dev/mock.json` for the browser mock.

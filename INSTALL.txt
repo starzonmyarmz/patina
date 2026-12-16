@@ -9,6 +9,10 @@ your DAW supports it.
 macOS (Apple Silicon and Intel)
 -------------------------------
 
+With Homebrew, skip the steps below and run:
+
+   brew install --cask starzonmyarmz/tap/patina
+
 1. In Finder, choose Go > Go to Folder and enter:
    ~/Library/Audio/Plug-Ins
 2. Copy macOS/Patina.vst3 into the VST3 folder.

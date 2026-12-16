@@ -12,7 +12,26 @@ parameters before the editor opens.
 
 ## Download
 
-Download `patina-<version>.zip` from the
+On macOS, with [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask starzonmyarmz/tap/patina
+```
+
+The cask installs the VST3 and CLAP plugins and clears the quarantine
+flag, so macOS lets your DAW load them. If you installed Patina from
+the zip before, delete `Patina.vst3` and `Patina.clap` from
+`~/Library/Audio/Plug-Ins` first: Homebrew won't install over them.
+
+To install all of my plugins at once, trust the tap first, so Homebrew
+can load each plugin's cask:
+
+```sh
+brew trust --tap starzonmyarmz/tap
+brew install --cask starzonmyarmz/tap/audio-plugins
+```
+
+On Windows, or without Homebrew, download `patina-<version>.zip` from the
 [latest release](https://github.com/starzonmyarmz/patina/releases/latest). It
 holds VST3 and CLAP for macOS (Apple Silicon and Intel) and Windows, and
 [INSTALL.txt](INSTALL.txt), which says where to copy them and what to do when

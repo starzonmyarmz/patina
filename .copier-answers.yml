@@ -13,6 +13,7 @@ public: true
 screenshot: false
 ships:
 - github-release
+- homebrew-cask
 sponsors: true
 stack: vst-plugin
 starter: false

@@ -4,6 +4,9 @@ What changed for people using Patina, newest first. Code-only work stays in the 
 
 ## [Unreleased]
 
+### Added
+- Install it on macOS with Homebrew: `brew install --cask starzonmyarmz/tap/patina`, or every plugin at once with the `starzonmyarmz/tap/audio-plugins` cask. The cask clears the quarantine flag, so your DAW loads it without the Terminal step.
+
 ## [2.0.0] - 2026-11-23
 
 ### Added
