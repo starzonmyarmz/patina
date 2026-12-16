@@ -35,12 +35,13 @@ Work on the editor in a browser against the mock: `cargo run -p patina --example
 - `plugin/src/audition.rs`, `ratings.rs`: audition mode's test phrases (a short loop per category) and its verdicts, which the plugin writes and the generator reads.
 - `plugin/src/minilab.rs`: MiniLab CC numbers and relative encoder decoding. `controls.rs`: hardware state shared by the audio thread, the GUI-thread task and the editor.
 - `plugin/src/editor.rs`, `bridge.rs`: the webview window (its size is `SIZE` in `editor.rs`), keyboard forwarding, and the message protocol (values, presets, session, compare).
+- `packaging/patina.rb`: the cask template `starzonmyarmz/homebrew-tap` renders from each release.
 - `plugin/src/app.rs`, `chrome.rs`: hooks only the standalone app sets (device lists, relaunch, saving the sound) and its title-bar-less window. Neither runs inside a DAW.
 - `plugin/tests/engine.rs`: offline render tests and the CPU benchmark (`#[ignore]`d).
 - `plugin/examples/ui_mock.rs`: writes `ui/dev/mock.json` for the browser mock.
 - `ui/index.html`: the whole editor, compiled into the plugin. In a browser it talks to a mock bridge that reads `ui/dev/mock.json`.
 - `presetgen/`: the factory bank generator and quality gate. `presets/factory.json` is its output, compiled into the plugin; `presets/ratings.json` holds merged audition verdicts.
-- `app/`: the Mac app: device choice, then nice-plug's standalone wrapper. `scripts/install-extra.sh` bundles and installs it.
+- `app/`: the Mac app: device choice, then nice-plug's standalone wrapper. `scripts/build-app.sh` bundles it (`--universal` for releases), and `scripts/install-extra.sh` installs it. `packaging/patina-app.rb` is its cask template.
 - `docs/minilab-setup.md`, `docs/Patina.minilabmk2`: the MiniLab setup and its MIDI Control Center template.
 - `xtask/`, `bundler.toml`: nice-plug's bundler.
 - `scripts/`: install, clap-validator and release.

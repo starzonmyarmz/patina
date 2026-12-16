@@ -79,8 +79,25 @@ jobs:
           name: windows
           path: dist/*
 
+  app:
+    needs: version
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - run: scripts/build-app.sh --universal
+      - name: Zip
+        run: |
+          mkdir dist
+          ditto -c -k --norsrc --noextattr --noacl --keepParent "target/bundled/$PLUGIN.app" dist/app.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app
+          path: dist/*
+
   release:
-    needs: [version, macos, windows]
+    needs: [version, macos, windows, app]
     runs-on: ubuntu-latest
     env:
       VERSION: ${{ needs.version.outputs.version }}
@@ -97,7 +114,8 @@ jobs:
           unzip -q dist/windows.zip -d stage
           cp INSTALL.txt stage/
           (cd stage && zip -qry "../$CRATE-$VERSION.zip" INSTALL.txt macOS Windows)
-          sha256sum "$CRATE-$VERSION.zip" > SHA256SUMS
+          cp dist/app.zip "$CRATE-app-$VERSION.zip"
+          sha256sum "$CRATE-$VERSION.zip" "$CRATE-app-$VERSION.zip" > SHA256SUMS
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -106,7 +124,7 @@ jobs:
           scripts/changelog-notes "$VERSION" > notes.md
           prerelease=
           case "$VERSION" in *-*) prerelease=--prerelease ;; esac
-          gh release create "$GITHUB_REF_NAME" "$CRATE-$VERSION.zip" SHA256SUMS \
+          gh release create "$GITHUB_REF_NAME" "$CRATE-$VERSION.zip" "$CRATE-app-$VERSION.zip" SHA256SUMS \
             --title "$PLUGIN $VERSION" \
             --notes-file notes.md \
             --verify-tag $prerelease
