@@ -159,6 +159,8 @@ Plugins pin the `patina` branch of [starzonmyarmz/nice-plug](https://github.com/
 ## Conventions
 
 - Conventional Commits with Title-Case scopes: `feat(Engine): …`. The body explains why.
+- This repo is built from project-kit. The README keeps the kit's layout, releases are tagged `vX.Y.Z`, and the README screenshot has a drop shadow. Before adding infrastructure (CI, release scripts, tooling), check what project-kit already provides, and fix gaps in the kit rather than only here.
+- Read a file with the Read tool, not `cat`, before editing it.
 - Tests ship in the same commit as the change. Pure logic is tested; the UI or host shell stays thin.
 - A `feat`, `fix` or `perf` commit that someone using Patina would notice adds a line under `## [Unreleased]` in `CHANGELOG.md`, in the same commit, written for them, not as a code summary.
 - This repo is public. Keep real names, logins, paths and work data out of code, fixtures, docs, the changelog and commits.
